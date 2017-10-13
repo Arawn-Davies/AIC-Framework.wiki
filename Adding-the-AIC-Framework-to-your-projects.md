@@ -36,10 +36,6 @@ __Remember__ code in the BeforeRun() method is ran once, but all code in the mai
             // Wait 3 seconds
             // IMPROVED! Now using the PIT
             this.SleepSeconds(3);
-
-        }
-    }
-}
 ```
 Once you've added this code, you've started to make a functional OS kernel using the AIC framework and Cosmos.
 Have fun creating!
