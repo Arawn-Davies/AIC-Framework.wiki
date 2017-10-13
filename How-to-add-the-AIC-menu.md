@@ -87,4 +87,73 @@ Otherwise, the user would just be presented by a black screen with nothing to do
     menu.Show();
 ```
 
+Once all of this is done, your menu file should look something similar to this:
+```cs
+using System;
+using System.Collections.Generic;
+using sys = Cosmos.System;
+using AIC_Framework;
+
+// Use "menu" as the static AIC_Framework,AConsole.Menu class
+using menu = AIC_Framework.AConsole.Menu;
+
+namespace YourOS
+{
+    public class Kernel : sys.Kernel
+    {
+        protected override void BeforeRun()
+        {
+            Console.WriteLine("Press any key to start");
+            Console.ReadKey();
+        }
+
+        protected override void Run()
+        {
+            // Initialize the menu
+            menu.Reset();
+
+            // Create a new category: catTest
+            menu.Category catTest = new menu.Category("Test");
+            catTest.AddEntry(new TestCommand());
+
+            // Create a new category: catHello
+            menu.Category catHello = new menu.Category("Hello");
+            catHello.AddEntry(new HelloWorld());
+
+            // Add the categories to the menu
+            menu.AddCategory(catTest);
+            menu.AddCategory(catHello);
+
+            // Show the menu
+            menu.Show();
+        }
+    }
+
+    #region Entries
+
+    // A test entry
+    public class TestCommand : menu.Entry
+    {
+        public TestCommand() { this.text = "Test Command"; }
+        public override void Execute()
+        {
+            // Place the code that should be executed here
+        }
+    }
+
+    // A hello world entry
+    public class HelloWorld : menu.Entry
+    {
+        public HelloWorld() { this.text = "Hello World!"; }
+        public override void Execute()
+        {
+            // Place the code that should be executed here
+        }
+    }
+
+    #endregion
+}
+```
+
+
 Well done! You can now create menus for your operating system and add categories to sort out commands and assign specific methods to be called by each command. Happy creating!
